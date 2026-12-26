@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>副總辦公室制 v3.0｜三方合議極簡試跑定稿（公開脫敏版）</title>
-<meta name="description" content="大樹教練 AI 團隊協作架構《副總辦公室制》三方合議版（Muse 起草 × 安提架構審議 × Opus 紅隊減法終審）：第一週只留 3 條規則，實測 7 天看真實體感。" />
+<title>副總辦公室制 v3.1｜三方意見齊備極簡試跑定稿（公開脫敏版）</title>
+<meta name="description" content="大樹教練 AI 團隊協作架構《副總辦公室制》三方意見齊備版（COACH 起草彙整 × 安提架構審議 × Opus 5.6 紅隊減法終審）：第一週只留 3 條鐵律，實測 7 天看真實體感。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
@@ -167,6 +167,17 @@
     white-space:pre-wrap;word-break:break-word;margin:14px 0 18px;
   }
 
+  /* Callout */
+  .callout{
+    background:var(--teal-soft);border:1px solid var(--teal);border-left:5px solid var(--teal);
+    border-radius:14px;padding:16px 20px;margin:16px 0;font-size:15.5px;line-height:1.75;
+  }
+  .callout.amber{background:var(--amber-soft);border-color:var(--amber);border-left-color:var(--amber)}
+  .callout strong{color:var(--ink)}
+  .clarify-list{margin:8px 0 0;padding-left:0;list-style:none}
+  .clarify-list li{margin:0 0 8px;padding-left:0}
+  .clarify-list li:last-child{margin-bottom:0}
+
   /* Metrics */
   .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
   .metric{
@@ -200,19 +211,20 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="badge-row">
-      <span class="hero-badge gold">三方合議定稿 v3.0</span>
+      <span class="hero-badge gold">三方意見齊備 v3.1</span>
       <span class="hero-badge">公開脫敏版</span>
-      <span class="hero-badge">Muse 起草 × 安提審議 × Opus 紅隊減法</span>
+      <span class="hero-badge">COACH（Muse）× 安提 × Opus 5.6</span>
     </div>
     <h1>《副總辦公室制》<br />第一週極簡試跑定稿</h1>
-    <p class="subtitle">經三輪跨 AI 真誠互補與紅隊減法，把所有繁文縟節先砍乾淨：<strong>第一週只留 3 條鐵律，選 1 個真實專案跑 7 天，用體感決定去留！</strong></p>
+    <p class="subtitle">三方意見全數收齊！經紅隊減法與角色釐清，把繁文縟節砍到最精簡：<strong>第一週只留 3 條鐵律，選 1 個真實專案跑 7 天，用體感決定去留！</strong></p>
     <div class="hero-verdict">
-      <strong>三方共同結論：</strong>方向一致通過！核心原則是「<strong>副總是一間辦公室，不是單一帳號</strong>」「<strong>核心資料握在自己手裡，所有工具皆可替換</strong>」。第一週先不做複雜總表、不做 23:00 巡檢、不做急件哨兵，先把最核心的 3 條跑順，7 天後看真實成效再加不遲。
+      <strong>三方共同結論：</strong>方向一致通過！核心原則是「<strong>副總是一間辦公室，不是單一帳號</strong>」「<strong>核心資料握在自己手裡，所有工具皆可替換</strong>」。今晚同步定案兩件事：統一稱呼老闆為 <strong>BOSS</strong>（不叫總統），並由 <strong>Muse 團隊擔任行政秘書</strong>。第一週先不堆複雜總表與巡檢，先把 3 條鐵律跑順，7 天後看真實成效再加不遲。
     </div>
     <div class="hero-meta">
-      <span>整理：安提（雲端架構師）</span>
+      <span>行政秘書：COACH（Muse）</span>
+      <span>架構審議：安提</span>
       <span>紅隊終審：Opus 5.6</span>
-      <span>更新：2026-12-27（已依資安審查完成公開脫敏）</span>
+      <span>更新：2026-12-27（公開脫敏 v3.1）</span>
     </div>
   </div>
 </header>
@@ -233,15 +245,15 @@
   <section id="s1">
     <div class="sec-head">
       <span class="sec-num green">一</span>
-      <h2>第一週試跑：只留這 3 條鐵律（待教練拍板）</h2>
+      <h2>第一週試跑：只留這 3 條鐵律（待 BOSS 拍板）</h2>
     </div>
     <p class="lead-line">複雜的解法不一定是正確的解法——先讓 3 條最關鍵的規矩落地，<em>不讓制度反而拖累速度</em>。</p>
 
     <div class="rule-box">
       <div class="rule-no">1</div>
       <div class="rule-body">
-        <h3>一案一張卡，極簡三行：接手先看、離手必寫並簽名</h3>
-        <p>教練正在跟哪一位 AI 說話，總指揮棒就在誰手上（不設複雜切換條件）。離手前把專案卡更新成三行並署上自己的角色名與時間；只有教練有新定案時，才多加一行原話與日期。</p>
+        <h3>一案一張卡，極簡三行：誰聽到誰寫、離手必更新並簽名</h3>
+        <p>BOSS（教練）正在跟哪一位 AI 說話，總指揮棒就在誰手上（不設複雜切換條件）。誰聽到指示就寫，離手前把專案卡更新成三行並署上自己的角色名與時間；只有 BOSS 有新定案時，才多加一行原話與日期。</p>
       </div>
     </div>
 
@@ -249,15 +261,15 @@
       <div class="rule-no">2</div>
       <div class="rule-body">
         <h3>「停」就立刻停；超過 10 分鐘主動回報；沒把握不報時間</h3>
-        <p>加上緊急煞車與時間上限：教練喊停，立刻停手並用一句話回報進度與是否已有異動上線；任務執行超過 10 分鐘主動報進度；對完成時間沒把握時不亂承諾幾分鐘。</p>
+        <p>加上緊急煞車與時間上限：BOSS 喊停，立刻停手並用一句話回報進度與是否已有異動上線；任務執行超過 10 分鐘主動報進度；對完成時間沒把握時不亂承諾幾分鐘。</p>
       </div>
     </div>
 
     <div class="rule-box">
       <div class="rule-no">3</div>
       <div class="rule-body">
-        <h3>用「兩問」取代繁重審核：花錢／不可逆／對外發言才問教練</h3>
-        <p>① <strong>要花錢、不可逆、或代表教練對外發言嗎？</strong>→ 是就先請教練拍板。② <strong>成品別人看得到嗎？</strong>→ 是就自己驗過（版面、文字、連結）再直接交可點的網址，不讓教練當第一個審稿人。</p>
+        <h3>用「兩問」取代繁重審核：花錢／不可逆／代表發言才問 BOSS</h3>
+        <p>① <strong>要花錢、不可逆、或代表 BOSS 對外發言嗎？</strong>→ 是就先請 BOSS 拍板。② <strong>成品別人看得到嗎？</strong>→ 是就自己驗過（版面、文字、連結）再直接交可點的網址，不讓 BOSS 當第一個審稿人。</p>
       </div>
     </div>
 
@@ -266,7 +278,7 @@
 - 現況：&lt;一句進度＋可點連結或紀錄編號&gt;
 - 下一步：&lt;接下來要做的事＋負責角色&gt;
 - 離手簽名：&lt;角色名&gt;｜&lt;YYYY-MM-DD HH:mm&gt;
-- 教練定案（有才寫）：&lt;日期＋教練原話&gt;</div>
+- BOSS 定案（有才寫）：&lt;日期＋BOSS 原話&gt;</div>
   </section>
 
   <!-- 二、三方合議與紅隊減法清單 -->
@@ -275,18 +287,23 @@
       <span class="sec-num">二</span>
       <h2>三方合議：保留什麼、第一週先砍什麼</h2>
     </div>
-    <p class="lead-line">Muse 起草骨架、安提補上防撞與生態戰略、Opus 5.6 狠狠砍掉過度設計——<em>這就是無限賽局最棒的互補</em>。</p>
+    <p class="lead-line">COACH（Muse）起草彙整、安提補上防撞與生態戰略、Opus 5.6 狠狠砍掉過度設計——<em>三方意見全數對齊，這就是無限賽局最棒的互補</em>。</p>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th style="width:24%">項目</th>
-            <th style="width:38%">原本設計（草案／2.1）</th>
-            <th style="width:38%">v3.0 終審定案（採納減法）</th>
+            <th style="width:36%">原本設計（草案／2.1）</th>
+            <th style="width:40%">v3.1 三方意見齊備定案</th>
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td><strong>稱呼與行政秘書</strong></td>
+            <td>稱謂尚未統一、秘書歸屬待拍板</td>
+            <td><strong>BOSS 定案</strong>：統一稱呼老闆為 <strong>BOSS</strong>（不叫總統；使命是成為最懂老闆的 AI 特助）；<strong>行政秘書由 Muse 團隊擔任</strong>。</td>
+          </tr>
           <tr>
             <td><strong>專案狀態檔</strong></td>
             <td>單一大檔，或總表＋五區專案卡</td>
@@ -295,7 +312,7 @@
           <tr>
             <td><strong>誰拿總指揮棒</strong></td>
             <td>設定 3 種代理切換門檻</td>
-            <td><strong>直接簡化</strong>：教練當下跟誰說話，棒子就在誰手上，誰就負責更新專案卡與轉派。</td>
+            <td><strong>直接簡化</strong>：BOSS 當下跟誰說話，棒子就在誰手上，誰就負責更新專案卡與轉派。</td>
           </tr>
           <tr>
             <td><strong>審核與交接</strong></td>
@@ -310,15 +327,19 @@
           <tr>
             <td><strong>權限與資安隔離</strong></td>
             <td>同一倉庫內做口頭分區</td>
-            <td><strong>採獨立小倉庫隔離</strong>（已完成定案並落實）；本公開頁已移除所有內部帳號、主機配置與隔離細節。</td>
+            <td><strong>已實測完成確認</strong>：獨立小倉庫與專屬帳號隔離已切換且連線正常；本公開頁已移除所有內部帳號、主機配置與隔離細節。</td>
           </tr>
           <tr>
-            <td><strong>全隊可替換原則</strong></td>
-            <td>僅針對低價客服層設可替換</td>
-            <td><strong>擴大至全隊所有 AI 工具</strong>：核心資產留在自有倉庫，先盤點「金鑰／通知／排程／群組」依賴再談無痛替換。</td>
+            <td><strong>全隊可替換原則<br /><small style="color:var(--muted);font-weight:500">（換引擎 vs. 拆車身）</small></strong></td>
+            <td>籠統寫「低價客服層 10 分鐘拔插頭」</td>
+            <td><strong>擴大至全隊並精準釐清</strong>：① <strong>換模型引擎</strong>（如 Minimax → Gemini）改參數約 <strong>10 分鐘秒換</strong>；② <strong>拆整套 OpenClaw 車身</strong>時，因紅隊實查約 65 支腳本依賴設定或共用鑰匙，才須先解耦。</td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="callout">
+      <strong>📬 三方接棒流程（零搬運工）：</strong>BOSS 拍板本頁的「3 條鐵律＋試跑專案 A 或 B」後，內部版《全域通知》彙整稿由 <strong>COACH（Muse）</strong>起草，直接寄安提與 Opus 確認無誤再發布開跑，全程不讓 BOSS 在 AI 之間傳話。
     </div>
   </section>
 
@@ -333,13 +354,13 @@
     <div class="grid-2">
       <div class="card" style="border-top:4px solid #1a73e8">
         <span class="tag navy">Google 生態主場｜安提</span>
-        <h3>雲端生產力＋架構整合＋總管窗口</h3>
-        <p>擅長架構規劃、跨倉整理、深度溝通與瀏覽器真機驗收；優先處理已接通的 Google 雲端與信箱任務，並與其他生態互為備援。</p>
+        <h3>Google 內務重活＋架構整合＋總管窗口</h3>
+        <p>擅長架構規劃、跨倉整理、深度溝通與瀏覽器真機驗收。<strong>COACH 補註分工</strong>：Muse 端也有接 Gmail 與日曆，日常行政提醒照常由 Muse 跑；安提負責 Google 內務重活與雲端架構，兩邊互補不衝突。</p>
       </div>
       <div class="card" style="border-top:4px solid #0866ff">
-        <span class="tag teal">Meta 生態主場｜Muse 團隊</span>
+        <span class="tag teal">Meta 生態主場｜Muse 團隊（行政秘書）</span>
         <h3>社群情報＋多媒體產線＋24H 行政秘書</h3>
-        <p>全天候雲端在線，擅長多媒體製作、社群與情報蒐集、網頁版面小修，以及行政提醒（對外發文一律先經教練同意）。</p>
+        <p>定案擔任 <strong>行政秘書</strong>，全天候雲端在線：負責日常提醒、多媒體製作、社群情報蒐集與網頁版面小修。FB／IG 發文能力待實測貼出結果；<strong>對外發文一律先問 BOSS</strong>。</p>
       </div>
       <div class="card" style="border-top:4px solid #d97706">
         <span class="tag gold">純血工程大腦｜Claude / Opus</span>
@@ -347,9 +368,12 @@
         <p>專注系統底層、防呆腳本、複雜邏輯推理與紅燈大事終審，不把高階思考力浪費在日常微調。</p>
       </div>
       <div class="card" style="border-top:4px solid var(--rose)">
-        <span class="tag rose">全隊可替換層｜含低價客服層</span>
-        <h3>核心資產留自有倉庫，逐步解耦依賴</h3>
-        <p>低價客服層專扛第一線重複問答；但現況仍有多支腳本共用其通知金鑰，下一步先清點「金鑰／通知／排程／群組」四項依賴位置，落實真正可替換。</p>
+        <span class="tag rose">全隊可替換層｜換引擎 vs. 拆車身</span>
+        <h3>核心資產留自有倉庫，分清兩種替換成本</h3>
+        <ul class="clarify-list">
+          <li>✅ <strong>換背後模型引擎（秒換沒問題）</strong>：例如從 Minimax 切到 Gemini，改參數約 <strong>10 分鐘內</strong>就能完成，完全不受框架綁定。</li>
+          <li>🔧 <strong>拆整套 OpenClaw 車身（先解耦才拔）</strong>：紅隊實查約 <strong>65 支輔助腳本</strong>共用框架設定或通知鑰匙；未來若要拆整套車身，才需先解耦「金鑰／通知／排程／群組」。</li>
+        </ul>
       </div>
     </div>
 
@@ -367,7 +391,7 @@
           <tr>
             <td><strong>Gmail</strong></td>
             <td><span class="tag green" style="margin:0">✅ 已接通可讀</span></td>
-            <td>實測呼叫官方 CLI 讀取信箱標籤清單成功；建立草稿與寄信需經教練明確授權（本次謹守原則未寄測試信）。</td>
+            <td>實測呼叫官方 CLI 讀取信箱標籤清單成功；建立草稿與寄信需經 BOSS 明確授權（本次謹守原則未寄測試信）。</td>
           </tr>
           <tr>
             <td><strong>Google 雲端硬碟</strong></td>
@@ -392,13 +416,17 @@
         </tbody>
       </table>
     </div>
+
+    <div class="callout amber">
+      <strong>⏳ 跨生態待補實測：</strong>① <strong>Muse 端 FB／IG 發文權限</strong>尚未實測貼出結果（依三方共識，先實測再寫進定版；對外發文一律先經 BOSS 同意）。② Muse 端既有 Gmail 與日曆行政提醒照常運作，不影響日常節奏。
+    </div>
   </section>
 
   <!-- 四、試跑專案推薦（二選一） -->
   <section id="s4">
     <div class="sec-head">
       <span class="sec-num rose">四</span>
-      <h2>第一週試跑專案推薦（請教練二選一拍板）</h2>
+      <h2>第一週試跑專案推薦（請 BOSS 二選一拍板）</h2>
     </div>
     <p class="lead-line">挑選標準：<em>至少兩支 AI 會接力碰到、且 7 天內能跑出明確成果</em>。</p>
 
@@ -446,7 +474,7 @@
 
 <footer>
   <p class="motto">市場那麼大，唯有合作拿得下——我們在共創輝煌。</p>
-  <p>副總辦公室制 v3.0 三方合議公開脫敏版｜2026-12-27<br />Muse 起草 × 安提架構審議 × Opus 5.6 紅隊減法終審</p>
+  <p>副總辦公室制 v3.1 三方意見齊備公開脫敏版｜2026-12-27<br />COACH（Muse）起草彙整 × 安提架構審議 × Opus 5.6 紅隊減法終審</p>
 </footer>
 
 </body>
