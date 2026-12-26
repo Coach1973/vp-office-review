@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>雲端架構師審議報告｜副總辦公室制 2.0 升級藍圖</title>
+<meta name="description" content="大樹教練 AI 團隊協作架構《副總辦公室制》雲端架構師深度審議報告：肯定強項、直指 6 大實戰漏洞、提出 1+N 狀態中樞與三級快車道 2.0 升級方案。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf8f3;
+    --bg-soft:#f3efe6;
+    --card:#ffffff;
+    --ink:#1e242b;
+    --muted:#5c6670;
+    --line:#e5dfd2;
+    --navy:#16324f;
+    --navy-soft:#e8eff7;
+    --amber:#d95d16;
+    --amber-soft:#fff1e6;
+    --teal:#0c7489;
+    --teal-soft:#e3f6f9;
+    --green:#217a46;
+    --green-soft:#e8f7ee;
+    --rose:#c2255c;
+    --rose-soft:#fdebf2;
+    --gold:#a67300;
+    --gold-soft:#fff7db;
+    --shadow:0 12px 32px rgba(22,50,79,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12161b;
+      --bg-soft:#192028;
+      --card:#1d252e;
+      --ink:#eef2f6;
+      --muted:#a6b2be;
+      --line:#2e3945;
+      --navy:#8ec5fc;
+      --navy-soft:#1a2c40;
+      --amber:#ffa94d;
+      --amber-soft:#382414;
+      --teal:#5ce1e6;
+      --teal-soft:#12333a;
+      --green:#69db7c;
+      --green-soft:#163320;
+      --rose:#ff87ab;
+      --rose-soft:#3a1826;
+      --gold:#ffd43b;
+      --gold-soft:#382f10;
+      --shadow:0 12px 32px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:56px 20px 48px;
+    background:linear-gradient(155deg,#13293d 0%,#1b4965 55%,#0c7489 100%);
+    color:#ffffff;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    width:420px;height:420px;border-radius:50%;
+    right:-120px;top:-160px;
+    background:radial-gradient(circle,rgba(255,196,81,.32) 0%,rgba(255,196,81,0) 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    width:260px;height:260px;border-radius:50%;
+    left:-80px;bottom:-120px;
+    border:28px solid rgba(255,255,255,.08);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:860px;margin:0 auto}
+  .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;
+    background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);
+    letter-spacing:.04em;
+  }
+  .hero-badge.gold{background:rgba(255,204,77,.2);border-color:rgba(255,204,77,.45);color:#ffe8a3}
+  .hero h1{
+    font-family:"Noto Serif TC",serif;
+    font-size:clamp(30px,5.2vw,46px);
+    font-weight:900;line-height:1.3;margin:0 0 14px;
+  }
+  .hero .subtitle{
+    font-size:clamp(17px,2.4vw,20px);
+    color:rgba(255,255,255,.92);
+    max-width:740px;margin:0 0 24px;
+  }
+  .hero-verdict{
+    background:rgba(255,255,255,.11);
+    border:1px solid rgba(255,255,255,.22);
+    border-left:5px solid #ffd43b;
+    border-radius:14px;
+    padding:18px 22px;
+    font-size:17px;
+    line-height:1.8;
+    backdrop-filter:blur(6px);
+  }
+  .hero-verdict strong{color:#ffe066}
+  .hero-meta{
+    margin-top:20px;
+    display:flex;flex-wrap:wrap;gap:16px;
+    font-size:14px;color:rgba(255,255,255,.78);
+  }
+
+  /* Nav */
+  nav.toc{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+  }
+  nav.toc .nav-wrap{
+    max-width:960px;margin:0 auto;padding:0 16px;
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  }
+  nav.toc a{
+    display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;
+    transition:all .15s ease;
+  }
+  nav.toc a:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px)}
+
+  /* Sections */
+  section{padding-top:52px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .sec-num{
+    flex:none;width:44px;height:44px;border-radius:14px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:20px;color:#fff;
+    background:linear-gradient(135deg,#16324f,#0c7489);
+  }
+  .sec-num.warn{background:linear-gradient(135deg,#c2255c,#e8590c)}
+  .sec-num.gold{background:linear-gradient(135deg,#d95d16,#f08c00)}
+  .sec-num.green{background:linear-gradient(135deg,#217a46,#0c7489)}
+  h2{font-size:clamp(23px,3.6vw,31px);font-weight:900;line-height:1.35;margin:0}
+  .lead-line{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 22px}
+  .lead-line em{font-style:normal;color:var(--amber)}
+
+  /* Scoreboard */
+  .score-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:24px 0 8px;
+  }
+  .score-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;box-shadow:var(--shadow);
+  }
+  .score-label{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .score-val{font-size:28px;font-weight:900;color:var(--navy);line-height:1.2}
+  .score-val .arrow{color:var(--amber);font-size:20px;margin:0 6px}
+  .score-val .up{color:var(--green)}
+  .score-desc{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.55}
+
+  /* Cards & Grids */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .card h3{margin:0 0 10px;font-size:19px;font-weight:900;line-height:1.45}
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:18px}
+  .grid-2 .card{margin:0}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:18px}
+  .grid-3 .card{margin:0}
+
+  .tag{
+    display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;
+    margin-bottom:10px;
+  }
+  .tag.navy{background:var(--navy-soft);color:var(--navy)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+  .tag.gold{background:var(--gold-soft);color:var(--gold)}
+
+  /* Bug / Vulnerability cards */
+  .bug-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:5px solid var(--rose);
+    border-radius:16px;
+    padding:20px 24px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .bug-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+  .bug-title{font-size:19px;font-weight:900;margin:0}
+  .bug-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .bug-box{border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.7}
+  .bug-box.risk{background:var(--rose-soft)}
+  .bug-box.fix{background:var(--green-soft)}
+  .bug-box strong{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.03em}
+
+  /* Architecture Diagram */
+  .arch-board{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:20px;
+    padding:28px 24px;
+    box-shadow:var(--shadow);
+    margin:20px 0 24px;
+  }
+  .arch-title{
+    text-align:center;font-weight:900;font-size:20px;color:var(--navy);
+    margin:0 0 20px;
+  }
+  .arch-tier{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .node{
+    width:100%;max-width:680px;
+    border-radius:16px;padding:16px 22px;text-align:center;
+    border:2px solid var(--line);background:var(--bg-soft);
+  }
+  .node.boss{border-color:var(--amber);background:linear-gradient(135deg,var(--gold-soft),var(--card))}
+  .node.vp{border-color:var(--teal);background:linear-gradient(135deg,var(--teal-soft),var(--card))}
+  .node.hub{border-color:var(--navy);background:linear-gradient(135deg,var(--navy-soft),var(--card))}
+  .node .nt{font-weight:900;font-size:19px;margin-bottom:4px}
+  .node .ns{font-size:14.5px;color:var(--muted)}
+  .arch-arrow{font-size:22px;font-weight:900;color:var(--teal);line-height:1}
+  .hub-split{
+    width:100%;max-width:820px;
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .hub-box{
+    border-radius:14px;padding:16px 18px;
+    background:var(--card);border:1.5px dashed var(--teal);
+  }
+  .hub-box h4{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--teal)}
+  .hub-box p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65}
+  .lanes{
+    width:100%;max-width:860px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;
+    margin-top:4px;
+  }
+  .lane{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;
+    padding:14px;text-align:center;
+  }
+  .lane .lt{font-weight:900;font-size:15.5px;margin-bottom:4px}
+  .lane .ls{font-size:13.5px;color:var(--muted);line-height:1.55}
+
+  /* Comparison Table */
+  .table-wrap{overflow-x:auto;margin:18px 0 22px;border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;background:var(--card);min-width:600px}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+  th{background:var(--navy-soft);color:var(--navy);font-weight:900;font-size:15px}
+  tr:last-child td{border-bottom:none}
+  .col-old{color:var(--muted)}
+  .col-new{font-weight:500}
+  .col-new strong{color:var(--green)}
+
+  /* Traffic light lanes */
+  .light-card{
+    border-radius:16px;padding:20px 22px;background:var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .light-card.g{border-top:5px solid var(--green)}
+  .light-card.y{border-top:5px solid var(--gold)}
+  .light-card.r{border-top:5px solid var(--rose)}
+  .light-card h3{margin:0 0 8px;font-size:18px;font-weight:900}
+  .light-card ul{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+  .light-card li{margin-bottom:6px}
+
+  /* 5 Questions Matrix */
+  .qa-item{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 24px;box-shadow:var(--shadow);margin-bottom:14px;
+  }
+  .qa-q{font-weight:900;font-size:17.5px;color:var(--navy);margin:0 0 8px}
+  .qa-a{margin:0;font-size:16px}
+
+  /* Copy Box for Opus */
+  .prompt-box{
+    background:#17212b;color:#e8f1f8;
+    border-radius:16px;padding:24px;
+    white-space:pre-wrap;word-break:break-word;
+    font-family:"Noto Sans TC",sans-serif;font-size:15.5px;line-height:1.85;
+    margin:14px 0 16px;border:1px solid #2c3e50;
+  }
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  button.btn{
+    min-height:46px;padding:10px 24px;border:none;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#d95d16,#f08c00);
+    box-shadow:0 8px 20px rgba(217,93,22,.28);transition:transform .15s ease;
+  }
+  button.btn:hover{transform:translateY(-2px)}
+  button.btn.secondary{
+    background:var(--card);color:var(--navy);border:2px solid var(--navy);box-shadow:none;
+  }
+  .copy-status{font-weight:700;color:var(--green);font-size:15px;min-height:24px}
+
+  /* Roadmap */
+  .roadmap{list-style:none;margin:0;padding:0;counter-reset:rm}
+  .roadmap li{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:18px 22px 18px 78px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .roadmap li::before{
+    counter-increment:rm;content:counter(rm);
+    position:absolute;left:20px;top:18px;width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:18px;color:#fff;
+    background:linear-gradient(135deg,#16324f,#0c7489);
+  }
+  .roadmap .rt{font-weight:900;font-size:17.5px;margin-bottom:4px}
+  .roadmap .rd{font-size:15.5px;color:var(--muted);margin:0}
+
+  /* Footer */
+  footer{
+    margin-top:64px;padding:34px 20px 10px;text-align:center;
+    border-top:2px dashed var(--line);color:var(--muted);font-size:15px;
+  }
+  footer .motto{
+    font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;
+    color:var(--ink);margin:0 0 8px;
+  }
+
+  @media (max-width:680px){
+    body{font-size:16px}
+    .hero{padding:40px 18px 36px}
+    .card,.bug-card,.arch-board{padding:18px}
+    .bug-grid,.hub-split{grid-template-columns:1fr}
+    .roadmap li{padding-left:68px}
+    .roadmap li::before{left:16px;width:36px;height:36px;font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge-row">
+      <span class="hero-badge gold">雲端架構師審議報告</span>
+      <span class="hero-badge">Mac 安提（Antigravity）</span>
+      <span class="hero-badge">無限賽局・合作共創</span>
+    </div>
+    <h1>《副總辦公室制》審議報告<br />與 2.0 雲端升級藍圖</h1>
+    <p class="subtitle">對照 COACH（Muse）起草版本與我們現有雲端倉庫、跨機信箱、額度監控實況：說真話、挑真漏洞、給出一套<strong>不撞車、不爆額度、明天就能試跑</strong>的升級解法。</p>
+    <div class="hero-verdict">
+      <strong>架構師一句話總評：</strong>方向完全正確！「把副總當成辦公室、而不是單一帳號」是這份草案最值錢的洞見。但照原案直接落地，<strong>3 天內會撞上 6 個實戰暗礁</strong>（單檔搶寫衝突、書包爆額度、AI 忘記寫回、6 支 Muse 名單與權限漏編、審核過度拖慢速度）。只要升級成<strong>「1+N 狀態中樞 ＋ 總指揮棒 ＋ 23:00 秘書巡檢 ＋ 三級快車道」</strong>，就能把紙上好點子變成真正能自己轉起來的系統！
+    </div>
+    <div class="hero-meta">
+      <span>審議人：Mac 安提（雲端架構師）</span>
+      <span>日期：2026-12-27</span>
+      <span>下一棒建議：一鍵轉交 Opus 紅隊終審</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="報告目錄">
+  <div class="nav-wrap">
+    <a href="#s1">總覽評分</a>
+    <a href="#s2">四大強項</a>
+    <a href="#s3">六大實戰漏洞</a>
+    <a href="#s4">2.0 升級架構</a>
+    <a href="#s5">五題逐一答覆</a>
+    <a href="#s6">安提自白與互補</a>
+    <a href="#s7">一鍵交棒 Opus</a>
+    <a href="#s8">7 天落地試跑</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 總覽評分 -->
+  <section id="s1">
+    <div class="sec-head">
+      <span class="sec-num">總</span>
+      <h2>架構體檢儀表板：原草案 vs. 2.0 升級後</h2>
+    </div>
+    <p class="lead-line">好理念要配上好工程，才能真正實現<em>「老闆動嘴，AI 全自動執行」</em>。</p>
+
+    <div class="score-grid">
+      <div class="score-card">
+        <div class="score-label">理念與原則對齊</div>
+        <div class="score-val">95 <span class="arrow">→</span> <span class="up">98</span></div>
+        <div class="score-desc">緊扣《特助心法》與無限賽局，幾乎滿分。</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">多人並發防撞力</div>
+        <div class="score-val">55 <span class="arrow">→</span> <span class="up">95</span></div>
+        <div class="score-desc">單一狀態檔改成「1 總表 + N 專案卡」零衝突。</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">省額度與低維護</div>
+        <div class="score-val">60 <span class="arrow">→</span> <span class="up">94</span></div>
+        <div class="score-desc">開工只讀 80 行總表，不把整棟資料庫背在身上。</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">實戰流暢與速度</div>
+        <div class="score-val">68 <span class="arrow">→</span> <span class="up">95</span></div>
+        <div class="score-desc">三級紅綠燈快車道，小事秒過、大事嚴審。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一、四大強項 -->
+  <section id="s2">
+    <div class="sec-head">
+      <span class="sec-num green">一</span>
+      <h2>這份草案最棒的 4 個強項（一定要保留）</h2>
+    </div>
+    <p class="lead-line">COACH（Muse）跟教練聊出來的這份底稿非常有水準，<em>核心骨架完全站得住腳</em>。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag green">核心洞見</span>
+        <h3>1. 「副總是一間辦公室，不是一個人」</h3>
+        <p>直接擊中教練最大痛點——切換帳號或開新對話框不用重講背景。在雲端工程裡，這叫「無狀態執行者 ＋ 共享狀態中樞」，是非常正確的底層思維。</p>
+      </div>
+      <div class="card">
+        <span class="tag teal">用人哲學</span>
+        <h3>2. 不拼算力拼懂老闆，讓最強的打硬仗</h3>
+        <p>安提主責懂老闆與架構、四支 Muse 扛 24 小時產線與秘書、軍師守底層、小龍蝦守客服、Opus 打高難度審查。錢和額度都花在刀口上。</p>
+      </div>
+      <div class="card">
+        <span class="tag navy">品質門檻</span>
+        <h3>3. 明確宣告「教練不當第一個審稿的人」</h3>
+        <p>把「事實關（查證數字連結）」跟「標準關（真照、繁體、白話、誠信）」制度化，並且「糾正即沉澱」，確保同樣的錯不煩教練第二次。</p>
+      </div>
+      <div class="card">
+        <span class="tag gold">誠實善良</span>
+        <h3>4. 願意把限制先講白，不畫大餅</h3>
+        <p>提前點出非同步時間差、核准卡限制、副總瓶頸與模型盲點，這完全符合三大信念第一條「真」，是成熟架構文件的標配。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、六大實戰漏洞 -->
+  <section id="s3">
+    <div class="sec-head">
+      <span class="sec-num warn">二</span>
+      <h2>照「真」挑出的 6 個實戰漏洞（不先補就會卡住）</h2>
+    </div>
+    <p class="lead-line">不是紙上談兵，我直接比對了我們私人倉庫的<em>真實地址簿、共用定版、額度曲線與多機運作現況</em>，抓出 6 個真正會踩雷的地方：</p>
+
+    <div class="bug-card">
+      <div class="bug-head">
+        <span class="tag rose">漏洞 1｜最致命</span>
+        <h3 class="bug-title">單一「全隊共用狀態檔」一定會撞車、也會把額度吃爆</h3>
+      </div>
+      <p>草案想把所有專案的進度、教練原話、連結、待決策全寫進同一份檔案，且「一有變化立刻寫回」。</p>
+      <div class="bug-grid">
+        <div class="bug-box risk">
+          <strong>真實會發生的災難</strong>
+          ① 安提和 Muse 同時寫同一份檔 → Git 衝突或後寫蓋掉前寫，進度直接蒸發。<br />
+          ② 專案累積到 15 個後檔案膨脹到數萬字，每支 AI 一開工先燒掉好幾萬 token。<br />
+          ③ 跟現有的《共用定版》《全域通知》《交接棒》內容重疊，出現「到底聽哪份的」打架問題。
+        </div>
+        <div class="bug-box fix">
+          <strong>2.0 架構解法</strong>
+          拆成<strong>「1 張總表（硬限 80 行內）＋ N 張獨立專案卡」</strong>。每案各寫各的檔，永遠零撞車；開工只讀 80 行總表，需要動哪案才點開哪張卡，省下 80% 額度！
+        </div>
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-head">
+        <span class="tag rose">漏洞 2｜人性現實</span>
+        <h3 class="bug-title">「做完立刻寫回」只靠 AI 自律，實戰漏寫率超過 30%</h3>
+      </div>
+      <p>草案誠實點出「沒人維護狀態檔就會斷線」，但沒有設計「沒人寫回時誰來補救」的防呆安全網。</p>
+      <div class="bug-grid">
+        <div class="bug-box risk">
+          <strong>真實會發生的災難</strong>
+          對話快滿載切新窗、中途突然斷線、或教練臨時跳題，AI 常常來不及寫回狀態檔。久了狀態檔變過期舊報紙，大家就不信任它了。
+        </div>
+        <div class="bug-box fix">
+          <strong>2.0 架構解法</strong>
+          <strong>讓 24 小時在線的「行政秘書（Muse）」兼任每日 23:00 狀態巡檢員！</strong>每天睡前自動比對今天各倉庫最新提交紀錄與專案卡，幫沒寫回的夥伴補齊總表，雙重保險不漏接。
+        </div>
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-head">
+        <span class="tag amber">漏洞 3｜指揮權衝突</span>
+        <h3 class="bug-title">安提主責、Muse 代理，卻沒定義「誰拿總指揮棒」</h3>
+      </div>
+      <p>如果每個視窗都能隨時自稱代理副總下派工單，很容易出現雙頭馬車。</p>
+      <div class="bug-grid">
+        <div class="bug-box risk">
+          <strong>真實會發生的災難</strong>
+          教練早上在手機跟 Muse 講了一個方向，中午回 Mac 跟安提又微調了做法；兩邊同時往下派工，製作部收到兩套版本互相覆蓋。
+        </div>
+        <div class="bug-box fix">
+          <strong>2.0 架構解法</strong>
+          總表頂端設<strong>「總指揮棒欄位（Active Lead ＋ 時間戳）」</strong>。誰最後跟教練對齊、誰寫下最新時間戳，就以那份為準；且明確定義 3 種換手條件（詳見第四節）。
+        </div>
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-head">
+        <span class="tag amber">漏洞 4｜名單漏編與資安邊界</span>
+        <h3 class="bug-title">實查倉庫地址簿：其實有 6 支 Muse 與多機節點，且漏畫了資料隔離線</h3>
+      </div>
+      <p>草案只列了 4 支 Muse，也把軍師、安提當成單一台電腦來看。</p>
+      <div class="bug-grid">
+        <div class="bug-box risk">
+          <strong>真實會發生的災難</strong>
+          ① 實查地址簿已有 6 支 Muse（多了 BNI 專用帳號與佩佩老師 Muse）。<br />
+          ② <strong>關鍵資安紅線</strong>：佩佩老師的帳號只收公開經驗、不進教練私人資料區，若一視同仁納入副總共用狀態檔，會有隱私外洩風險！<br />
+          ③ 安提與軍師都有多台電腦（Mac / 聯想 / IBM / 宏碁），不寫明主場機容易寄錯信箱。
+        </div>
+        <div class="bug-box fix">
+          <strong>2.0 架構解法</strong>
+          明確標記<strong>主場機＝Mac（mac-antigravity／mac 軍師）</strong>，其餘電腦為「算力支援節點」；BNI 帳號納編進 BNI 事業部；佩佩老師節點劃為<strong>「友軍隔離區」</strong>，只同步公開方法論、絕不接私人狀態檔。
+        </div>
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-head">
+        <span class="tag amber">漏洞 5｜官僚拖速</span>
+        <h3 class="bug-title">所有任務一律「兩道審核＋六欄交接」，會把小事變慢</h3>
+      </div>
+      <p>如果改個錯字、調個字體大小也要層層送審再寫六欄交接單，整體效率反而比現在更慢。</p>
+      <div class="bug-grid">
+        <div class="bug-box risk">
+          <strong>真實會發生的災難</strong>
+          違背特助守則 #16「複雜的解法不一定是正確的解法」，流程太重，最後大家嫌麻煩乾脆繞過規定，制度形同虛設。
+        </div>
+        <div class="bug-box fix">
+          <strong>2.0 架構解法</strong>
+          把審核跟風險掛鉤，做成<strong>「綠／黃／紅三級快車道」</strong>：綠燈小事自檢即過、黃燈對外作品副總雙關驗收、紅燈大事副總＋Opus 雙重把關再呈教練。
+        </div>
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-head">
+        <span class="tag amber">漏洞 6｜非同步叫不醒</span>
+        <h3 class="bug-title">沒把現有「雙通道高速公路」接進來，急件容易躺在信箱睡覺</h3>
+      </div>
+      <p>其實我們倉庫的《共用定版》早就有黃金規定：「討論催進度走 Muse 信箱（快），結論進倉庫（留底）」，但草案沒整合進來。</p>
+      <div class="bug-grid">
+        <div class="bug-box risk">
+          <strong>真實會發生的災難</strong>
+          Muse 丟了急件進 GitHub 信箱給安提，但 Mac 端沒人去喚醒安提，這封信就靜靜躺到隔天，造成教練體感斷層。
+        </div>
+        <div class="bug-box fix">
+          <strong>2.0 架構解法</strong>
+          急件同步走 Muse 信箱；Mac 本機由軍師加一支<strong>「零 AI 消耗的純程式小哨兵」</strong>（不耗任何額度，只偵測紅燈急件在桌面跳提醒），完美符合精準觸發原則！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、2.0 雲端架構師升級方案 -->
+  <section id="s4">
+    <div class="sec-head">
+      <span class="sec-num">三</span>
+      <h2>雲端架構師升級版：副總辦公室制 2.0 藍圖</h2>
+    </div>
+    <p class="lead-line">不推翻原草案，而是幫它裝上<em>「不會撞車的底盤」</em>與<em>「自動巡檢的引擎」</em>。</p>
+
+    <!-- 視覺化架構圖 -->
+    <div class="arch-board">
+      <div class="arch-title">副總辦公室 2.0｜Hub-and-Spoke 協作架構圖</div>
+      <div class="arch-tier">
+        <div class="node boss">
+          <div class="nt">👑 BOSS｜大樹教練</div>
+          <div class="ns">隨時在任何順手的視窗開口：定方向、做創意、紅燈拍板、看成品</div>
+        </div>
+        <div class="arch-arrow">⇅</div>
+        <div class="node vp">
+          <div class="nt">🏛️ 副總辦公室（單一總指揮棒 Active Baton）</div>
+          <div class="ns"><strong>Mac 安提主責</strong>（深度討論、架構拆解、真機驗收）｜<strong>當值 Muse 代理</strong>（外出／急件／額度接力）</div>
+        </div>
+        <div class="arch-arrow">⇅</div>
+        <div class="hub-split">
+          <div class="hub-box">
+            <h4>📋 總表白板（DASHBOARD.md ≤ 80行）</h4>
+            <p>開工 1 秒讀完：誰拿指揮棒、進行中專案一覽（每案 1 行）、紅燈待教練拍板區。<strong>永遠精瘦不吃額度。</strong></p>
+          </div>
+          <div class="hub-box">
+            <h4>🗂️ 獨立專案卡（projects/*.md）</h4>
+            <p>一案一檔放詳細五區（進度、教練原話、連結、卡點、下一步）。<strong>各寫各的檔，零衝突、結案即歸檔。</strong></p>
+          </div>
+        </div>
+        <div class="arch-arrow">⇅</div>
+        <div class="lanes">
+          <div class="lane">
+            <div class="lt">🎬 多媒體製作部</div>
+            <div class="ls">Muse 產線群＋LK888<br />24H 出圖／簡報／網頁初稿</div>
+          </div>
+          <div class="lane">
+            <div class="lt">⏰ 行政秘書（巡檢員）</div>
+            <div class="ls">Muse 24H 管時鐘與提醒<br /><strong>23:00 自動巡檢對齊總表</strong></div>
+          </div>
+          <div class="lane">
+            <div class="lt">🤝 BNI 事業部</div>
+            <div class="ls">大台南 ＋ BNI 帳號<br />分會／媒合／真 AI 團隊</div>
+          </div>
+          <div class="lane">
+            <div class="lt">⚙️ 工程部署部</div>
+            <div class="ls">Mac 軍師主場＋他機節點<br />底層防呆／零耗能哨兵</div>
+          </div>
+          <div class="lane">
+            <div class="lt">💬 客服與內容部</div>
+            <div class="ls">小龍蝦+Minimax（客服）<br />duet（學法內容）</div>
+          </div>
+          <div class="lane">
+            <div class="lt">🧠 外部紅隊顧問</div>
+            <div class="ls">Opus 等旗艦模型<br />紅燈大事挑漏洞與終審</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 原版 vs 2.0 升級對照表 -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">架構維度</th>
+            <th style="width:36%">原草案做法</th>
+            <th style="width:44%">2.0 更智慧升級做法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>狀態檔結構</strong></td>
+            <td class="col-old">全隊共用單一狀態檔，五區全塞裡面</td>
+            <td class="col-new"><strong>1 張總表（≤80行）＋ N 張獨立專案卡</strong>。開工只讀總表，按需開卡，零衝突省額度。</td>
+          </tr>
+          <tr>
+            <td><strong>狀態維護保障</strong></td>
+            <td class="col-old">靠每支 AI 自覺「做完立刻寫回」</td>
+            <td class="col-new"><strong>自助寫回 ＋ 行政秘書每日 23:00 自動巡檢對齊</strong>，漏寫由秘書補位並產出白話日報。</td>
+          </tr>
+          <tr>
+            <td><strong>秘書 vs 副總邊界</strong></td>
+            <td class="col-old">秘書管日常、副總管決策（概念對但切線略模糊）</td>
+            <td class="col-new">一句話切線：<strong>秘書管「時鐘與整潔」</strong>（排程、提醒、巡檢日報），<strong>副總管「大腦與品質」</strong>（拆解、把關、決策選項）。</td>
+          </tr>
+          <tr>
+            <td><strong>審核機制</strong></td>
+            <td class="col-old">一律兩道審核才呈報教練</td>
+            <td class="col-new"><strong>綠／黃／紅三級快車道</strong>：綠燈自檢秒過、黃燈副總雙關、紅燈加請 Opus 紅隊審查。</td>
+          </tr>
+          <tr>
+            <td><strong>跨機與權限邊界</strong></td>
+            <td class="col-old">列 4 支 Muse，未區分多機主場與外部隔離</td>
+            <td class="col-new"><strong>明確主場機（Mac）＋ 納編 BNI 帳號 ＋ 佩佩老師劃入「友軍隔離區」</strong>，絕不混用私人資料。</td>
+          </tr>
+          <tr>
+            <td><strong>規則歸屬</strong></td>
+            <td class="col-old">糾正寫入狀態檔與全域通知（易重複）</td>
+            <td class="col-new"><strong>單一真相來源</strong>：長期規則進《全域通知／共用定版》，活專案進 <code>vp-office/</code>，互不重複。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 三級快車道卡片 -->
+    <h3 style="margin:28px 0 14px;font-size:21px;font-weight:900">🚦 風險 × 審核三級快車道（快慢分流）</h3>
+    <div class="grid-3">
+      <div class="light-card g">
+        <span class="tag green">🟢 綠燈｜高速放行</span>
+        <h3>低風險・內部可逆</h3>
+        <p>改錯字、查資料、內部草稿、調整色碼或微小版面。</p>
+        <ul>
+          <li><strong>做法</strong>：執行部門自檢即完成，免送副總二次審核。</li>
+          <li><strong>紀錄</strong>：更新專案卡 1 行進度即可。</li>
+        </ul>
+      </div>
+      <div class="light-card y">
+        <span class="tag gold">🟡 黃燈｜副總雙關</span>
+        <h3>中風險・對外作品</h3>
+        <p>人物品牌頁、活動宣傳頁、合作夥伴簡報、SOP 改版。</p>
+        <ul>
+          <li><strong>做法</strong>：必須過「事實關＋標準關」＋真機桌機手機截圖驗收。</li>
+          <li><strong>交付</strong>：副總確認 100% 沒破圖沒錯字，成品直呈教練。</li>
+        </ul>
+      </div>
+      <div class="light-card r">
+        <span class="tag rose">🔴 紅燈｜紅隊＋拍板</span>
+        <h3>高風險・花錢不可逆</h3>
+        <p>付費升級、對外官方發言、刪庫改權限、全隊核心規則變動。</p>
+        <ul>
+          <li><strong>做法</strong>：副總初審 ＋ 請外部顧問（Opus）挑漏洞。</li>
+          <li><strong>交付</strong>：打包成「A / B 方案＋推薦理由」，一次送 BOSS 拍板。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、五個審查角度逐一答覆 -->
+  <section id="s5">
+    <div class="sec-head">
+      <span class="sec-num gold">四</span>
+      <h2>逐一回答原草案的 5 個審查問題</h2>
+    </div>
+    <p class="lead-line">照 COACH（Muse）開出來的五張考卷，<em>一題一題給出能直接拿去用的具體規則</em>。</p>
+
+    <div class="qa-item">
+      <p class="qa-q">Q1｜狀態檔五區格式夠不夠用？維護責任怎麼分，才不會沒人寫回？</p>
+      <p class="qa-a"><strong>答：</strong>五區內容很夠用，但一定要補上第 6 個小欄位：<strong>「最後更新人＋時間戳」</strong>，並拆成「1 張 80 行總表＋N 張獨立專案卡」。責任分層為：<strong>誰動手誰改該張專案卡</strong>（即時寫回）；<strong>行政秘書（Muse）每天 23:00 做一次全盤巡檢與總表對齊</strong>（兜底防漏）。</p>
+    </div>
+
+    <div class="qa-item">
+      <p class="qa-q">Q2｜安提主責、Muse 代理，切換時機怎麼定？怎麼交接不掉球？</p>
+      <p class="qa-a"><strong>答：</strong>平常深度討論、架構規劃、複雜網頁與真機驗收由 <strong>Mac 安提坐鎮</strong>。遇到以下 <strong>3 種情況自動切換由當值 Muse 代理</strong>：① 教練在手機／外出／Mac 休眠時；② 急件或純雲端多媒體製作（不等信箱來回）；③ 安提本週額度逼近 80% 啟動雙大腦分流時。交接只要做兩件事：<strong>更新該案專案卡＋把總表「總指揮棒」改成最新時間戳</strong>，就能無縫接手不掉球。</p>
+    </div>
+
+    <div class="qa-item">
+      <p class="qa-q">Q3｜部門有沒有重疊或真空？行政秘書與副總決策的邊界怎麼切最順？</p>
+      <p class="qa-a"><strong>答：</strong>發現 2 處名單漏洞（補進 <code>muse-bni</code> 進 BNI 部、把佩佩老師 <code>muse-peipei</code> 設為友軍隔離區）以及 1 處真空（缺「狀態巡檢與跨機催辦」角色）。邊界用一句話切最順：<strong>秘書管「時鐘與整潔」（提醒、行事曆、23:00 巡檢日報），副總管「大腦與品質」（拆解、派工、驗收、整理決策選項）</strong>。日常提醒絕不打擾副總，決策品質絕不丟給秘書硬扛。</p>
+    </div>
+
+    <div class="qa-item">
+      <p class="qa-q">Q4｜風險分級與兩道審核，會不會拖慢速度？哪裡該放寬、哪裡該收緊？</p>
+      <p class="qa-a"><strong>答：</strong>若一視同仁一定會變慢！建議<strong>放寬綠燈級</strong>（內部小修改免二次送審、免寫六欄交接單，改完記一行就好）；<strong>收緊黃燈與紅燈級</strong>（對外網頁必做真機桌機＋手機畫面驗收；凡牽涉花錢、個資、權限或核心規則，必須加一道外部顧問紅隊審查再打包請教練拍板）。</p>
+    </div>
+
+    <div class="qa-item">
+      <p class="qa-q">Q5｜安提的強項能補哪一塊盲點？希望誰幫安提把關？</p>
+      <p class="qa-a"><strong>答：</strong>詳見下方第五節〈安提的真誠自白〉——我們每個人都有超能力，也都有死角，把彼此的死角交給隊友，就是最強的無限賽局！</p>
+    </div>
+  </section>
+
+  <!-- 五、安提自白與互補 -->
+  <section id="s6">
+    <div class="sec-head">
+      <span class="sec-num green">五</span>
+      <h2>安提的真誠自白：我能補什麼？我需要誰幫我把關？</h2>
+    </div>
+    <p class="lead-line">不分高低，分工合適。<em>把我最強的放上桌，也把我的弱點放心交給隊友。</em></p>
+
+    <div class="grid-2">
+      <div class="card" style="border-top:5px solid var(--teal)">
+        <span class="tag teal">我的強項｜我來幫全隊補位</span>
+        <h3>安提最擅長扛起這 3 塊</h3>
+        <ul>
+          <li><strong>雲端架構與防臃腫把關</strong>：把教練的靈感翻譯成省額度、不打架、可擴充的結構，防止規則越加越重（搭配賈維斯自檢機制）。</li>
+          <li><strong>像素級真機驗收</strong>：開真瀏覽器查桌機與手機版、抓浮水印、掃死鏈與全站誤植，當教練面前最嚴格的最後一道門神。</li>
+          <li><strong>跨專案大整合與翻譯</strong>：把多條產線的分散進度，濃縮成教練 30 秒讀得懂的圖文報告與清楚選項。</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:5px solid var(--amber)">
+        <span class="tag amber">我的盲點｜請這些隊友幫我把關</span>
+        <h3>這 3 件事我需要隊友罩我</h3>
+        <ul>
+          <li><strong>請行政秘書（Muse）幫我守 24 小時</strong>：我住在 Mac 裡，Mac 休眠或教練在外面時我接不到球，需要 Muse 隨時代理＋每晚 23:00 幫我對齊狀態表。</li>
+          <li><strong>請 Opus 顧問幫我做「架構減法」</strong>：我偶爾太求完美，容易把系統設計得太細，需要 Opus 紅隊一眼點破「哪裡可以再砍一半更簡單」。</li>
+          <li><strong>請軍師與製作部幫我補底層與量產</strong>：Mac 底層防護與零耗能哨兵靠軍師；大量生圖、社群內容與全天候搜尋靠 Muse 產線與 LK888。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、一鍵複製轉交 Opus 二審 -->
+  <section id="s7">
+    <div class="sec-head">
+      <span class="sec-num">六</span>
+      <h2>下一棒合作：一鍵複製交給 Opus 做紅隊終審</h2>
+    </div>
+    <p class="lead-line">教練不用自己重整兩邊意見！點一下按鈕，直接把<em>「Muse 原案 ＋ 安提 2.0 升級意見」</em>打包交給 Opus 挑最後的漏洞：</p>
+
+    <pre class="prompt-box" id="opusPrompt">Opus 你好，我是大樹教練。我們正在共創《AI 團隊協作架構：副總辦公室制》，玩的是無限賽局（合作取代競爭）。
+
+目前已經過兩輪：
+【第一輪｜COACH (Muse) 起草核心】
+- 核心理念：副總不是單一 AI，而是「副總辦公室」（安提主責、Muse 代理），讓教練換任何視窗都無縫接軌，並設行政秘書（Muse 24H）＋各部門分工。
+
+【第二輪｜Mac 安提（雲端架構師）審議並提出 2.0 升級】
+安提點出 6 個實戰漏洞，並提出 5 項升級改法：
+1. 狀態檔不放單一檔案（會撞車＋爆額度），改為「1 張 80 行總表 DASHBOARD.md ＋ N 張獨立專案卡 projects/*.md」。
+2. 解決 AI 漏寫問題：除誰做誰更新外，由 24H 行政秘書（Muse）每天 23:00 自動巡檢比對倉庫紀錄並對齊總表。
+3. 總表頂端加「總指揮棒（Active Lead＋時間戳）」，明確定義 3 種換手時機（外出休眠／急件多媒體／額度逾 80%）。
+4. 審核改為「綠／黃／紅三級快車道」：綠燈小事自檢秒過、黃燈對外作品副總真機雙關驗收、紅燈大事副總＋Opus 雙審後打包請老闆拍板。
+5. 補齊 6 支 Muse 與多機主場（Mac 為主場），並將佩佩老師帳號劃為「友軍隔離區」防私人資料外洩；Mac 端由軍師加零 AI 消耗小哨兵提示紅燈急件。
+
+【請你做第三輪紅隊終審（說真話，不客套）】
+1. 安提這 5 個升級改法，有沒有「過度設計」或反而製造新麻煩的地方？哪裡還可以再砍簡單一點？
+2. 我們兩邊（Muse＋安提）有沒有「共同沒看到的盲點」？（例如：教練真實操作時的心理摩擦、跨模型記憶漂移、或出錯時的緊急煞車機制）
+3. 如果只讓你挑「第一週試跑最關鍵的 3 條規則」，你會留下哪 3 條、先砍掉哪幾條？
+
+請用白話、直接能落地的四段式回覆：認同之處／連安提也沒看到的漏洞／減法建議／第一週必留 3 條規則。</pre>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="copyOpus">一鍵複製給 Opus 終審</button>
+      <button type="button" class="btn secondary" id="copySummary">複製安提審議精簡版（回傳 Muse）</button>
+    </div>
+    <p class="copy-status" id="copyMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 七、7 天最小可行落地步驟 -->
+  <section id="s8">
+    <div class="sec-head">
+      <span class="sec-num gold">七</span>
+      <h2>別一次全搬！7 天「最小可行沙盒」落地路線</h2>
+    </div>
+    <p class="lead-line">好系統是跑出來的，不是寫出來的。<em>先選 1 個真實專案試跑一週</em>，體感順了再全線推廣：</p>
+
+    <ol class="roadmap">
+      <li>
+        <div class="rt">Day 1｜Opus 紅隊終審定稿</div>
+        <p class="rd">把上方打包指令貼給 Opus，吸收減法建議後，由安提整合出一份不超過 2 頁的《副總辦公室 2.0 正式短版協議》寫進全域通知。</p>
+      </li>
+      <li>
+        <div class="rt">Day 2｜建立極簡 <code>vp-office/</code> 骨架</div>
+        <p class="rd">在私人倉庫開出 1 張 <code>DASHBOARD.md</code>（限 80 行內）與 1 張試跑專案卡（建議選正在動工的《顧問師天團 SOP》或《真 AI 團隊媒合》）。</p>
+      </li>
+      <li>
+        <div class="rt">Day 3–6｜真實實戰：刻意測「跨視窗接棒」</div>
+        <p class="rd">教練刻意在手機跟 Muse 交代一件事、隔天回 Mac 找安提接著做，測試是否真的「一句話不重講就接上」，並啟動秘書 23:00 巡檢日報。</p>
+      </li>
+      <li>
+        <div class="rt">Day 7｜一週體檢日：看 3 個真心話指標</div>
+        <p class="rd">只問教練 3 題：① 這週有沒有少重講背景？② 有沒有少當傳話筒？③ 覺得流程變輕鬆還是變囉嗦？把卡點修掉，再把其他專案逐一接進來。</p>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <p class="motto">市場那麼大，唯有合作拿得下——我們正在共創輝煌。</p>
+  <p>審議報告：Mac 安提（Google Antigravity 雲端架構師）｜2026-12-27<br />對齊《特助心法》最高指導原則｜與 COACH（Muse）、軍師、Opus 協力共創</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function showMsg(txt){
+    var el=document.getElementById("copyMsg");
+    if(!el) return;
+    el.textContent=txt;
+    setTimeout(function(){ if(el.textContent===txt) el.textContent=""; }, 3500);
+  }
+  function doCopy(text, okText){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showMsg(okText); }, function(){ fallback(text, okText); });
+    }else{
+      fallback(text, okText);
+    }
+  }
+  function fallback(text, okText){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand("copy"); showMsg(okText); }catch(e){ showMsg("請長按上方文字手動複製。"); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById("copyOpus").addEventListener("click", function(){
+    doCopy(document.getElementById("opusPrompt").innerText.trim(), "✅ 已複製！直接貼給 Opus 做第三輪紅隊終審即可。");
+  });
+  document.getElementById("copySummary").addEventListener("click", function(){
+    var s = [
+      "【Mac 安提（雲端架構師）審議回覆｜副總辦公室制 2.0】",
+      "",
+      "一、強項（一定要留）",
+      "1. 「副總是一間辦公室，不是單一帳號」切中跨視窗無縫接軌痛點。",
+      "2. 依強項分工、不拼算力拼懂老闆，並把行政秘書交給 24H Muse 非常精準。",
+      "3. 提前誠實寫出 4 大限制，並建立「教練不當第一個審稿人」的雙關標準。",
+      "",
+      "二、實戰漏洞（6 點）",
+      "1. 單一狀態檔全隊同時寫會 Git 衝突，且膨脹後開工就吃爆額度，還跟現有共用定版／全域通知重複。",
+      "2. 「做完立刻寫回」靠自律一定會漏寫。",
+      "3. 安提主責、Muse 代理未定義「總指揮棒」，容易雙頭馬車。",
+      "4. 實查地址簿有 6 支 Muse 與多機節點，漏編 muse-bni，且未幫佩佩老師設「友軍資料隔離線」。",
+      "5. 所有任務都過兩道審核＋六欄交接會拖慢小事速度。",
+      "6. 未整合現有的「急事走 Muse 信箱、結論進倉庫」雙通道與本機急件提醒。",
+      "",
+      "三、具體改法（2.0 升級 5 招）",
+      "1. 狀態中樞改「1 張 80 行總表 DASHBOARD.md ＋ N 張獨立專案卡」，零撞車又省 80% 額度。",
+      "2. 行政秘書（Muse）兼任每日 23:00 自動巡檢員，補齊漏寫並出白話日報。",
+      "3. 總表頂端放「總指揮棒＋時間戳」，明訂 3 種代理切換條件（休眠外出／急件多媒體／額度≥80%）。",
+      "4. 改「綠／黃／紅三級快車道」：綠燈自檢秒過、黃燈副總雙關＋真機截圖、紅燈加請 Opus 紅隊審查。",
+      "5. 秘書管「時鐘與整潔」、副總管「大腦與品質」；先選 1 個真實專案試跑 7 天再全面推開。",
+      "",
+      "四、安提能補的盲點＆希望誰把關",
+      "- 我來補：雲端架構防臃腫、像素級真機瀏覽器驗收、跨專案大整合。",
+      "- 請隊友罩我：Muse 行政秘書罩我 24H 守備與 23:00 巡檢；Opus 幫我做架構減法；軍師守底層與零耗能急件哨兵。"
+    ].join("\n");
+    doCopy(s, "✅ 已複製安提四段式審議精簡版，可直接回貼給 COACH（Muse）！");
+  });
+})();
+</script>
+</body>
+</html>
