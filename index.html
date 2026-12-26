@@ -203,6 +203,23 @@
     .card,.rule-box{padding:18px 16px}
     .rule-box{gap:12px}
     .rule-no{width:36px;height:36px;font-size:17px}
+    .sample-card{font-size:13px;padding:16px 14px;line-height:1.75}
+    .callout{padding:14px 16px;font-size:15px}
+    .table-wrap{overflow-x:visible;box-shadow:none;background:transparent}
+    table{min-width:0;display:block;background:transparent}
+    thead{display:none}
+    tbody{display:flex;flex-direction:column;gap:12px}
+    tr{
+      display:block;background:var(--card);border:1px solid var(--line);
+      border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);
+    }
+    td{display:block;padding:4px 0;border-bottom:none;font-size:15px;line-height:1.7}
+    td:first-child{font-size:16px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+    td[data-label]::before{
+      content:attr(data-label);display:block;font-size:12px;font-weight:700;
+      color:var(--muted);margin-top:4px;margin-bottom:2px;
+    }
+    .tag{white-space:nowrap}
   }
 </style>
 </head>
@@ -301,38 +318,38 @@
         <tbody>
           <tr>
             <td><strong>稱呼與行政秘書</strong></td>
-            <td>稱謂尚未統一、秘書歸屬待拍板</td>
-            <td><strong>BOSS 定案</strong>：統一稱呼老闆為 <strong>BOSS</strong>（不叫總統；使命是成為最懂老闆的 AI 特助）；<strong>行政秘書由 Muse 團隊擔任</strong>。</td>
+            <td data-label="原本設計（草案／2.1）">稱謂尚未統一、秘書歸屬待拍板</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>BOSS 定案</strong>：統一稱呼老闆為 <strong>BOSS</strong>（不叫總統；使命是成為最懂老闆的 AI 特助）；<strong>行政秘書由 Muse 團隊擔任</strong>。</td>
           </tr>
           <tr>
             <td><strong>專案狀態檔</strong></td>
-            <td>單一大檔，或總表＋五區專案卡</td>
-            <td><strong>第一週只做「一案一卡三行」</strong>，暫不做總表；未來若開總表必須退掉舊交接檔，避免多頭並行。</td>
+            <td data-label="原本設計（草案／2.1）">單一大檔，或總表＋五區專案卡</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>第一週只做「一案一卡三行」</strong>，暫不做總表；未來若開總表必須退掉舊交接檔，避免多頭並行。</td>
           </tr>
           <tr>
             <td><strong>誰拿總指揮棒</strong></td>
-            <td>設定 3 種代理切換門檻</td>
-            <td><strong>直接簡化</strong>：BOSS 當下跟誰說話，棒子就在誰手上，誰就負責更新專案卡與轉派。</td>
+            <td data-label="原本設計（草案／2.1）">設定 3 種代理切換門檻</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>直接簡化</strong>：BOSS 當下跟誰說話，棒子就在誰手上，誰就負責更新專案卡與轉派。</td>
           </tr>
           <tr>
             <td><strong>審核與交接</strong></td>
-            <td>固定兩道審核＋六欄交接單＋三級紅綠燈</td>
-            <td><strong>簡化為「兩問原則」</strong>；高階模型專注思考與紅隊審查，網頁版面微調小修派給多媒體產線。</td>
+            <td data-label="原本設計（草案／2.1）">固定兩道審核＋六欄交接單＋三級紅綠燈</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>簡化為「兩問原則」</strong>；高階模型專注思考與紅隊審查，網頁版面微調小修派給多媒體產線。</td>
           </tr>
           <tr>
             <td><strong>自動化配套</strong></td>
-            <td>23:00 秘書巡檢＋急件哨兵</td>
-            <td><strong>第一週先不做</strong>，先靠「離手必寫」實測真實阻力，有需要再加。</td>
+            <td data-label="原本設計（草案／2.1）">23:00 秘書巡檢＋急件哨兵</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>第一週先不做</strong>，先靠「離手必寫」實測真實阻力，有需要再加。</td>
           </tr>
           <tr>
             <td><strong>權限與資安隔離</strong></td>
-            <td>同一倉庫內做口頭分區</td>
-            <td><strong>已實測完成確認</strong>：獨立小倉庫與專屬帳號隔離已切換且連線正常；本公開頁已移除所有內部帳號、主機配置與隔離細節。</td>
+            <td data-label="原本設計（草案／2.1）">同一倉庫內做口頭分區</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>已實測完成確認</strong>：獨立小倉庫與專屬帳號隔離已切換且連線正常；本公開頁已移除所有內部帳號、主機配置與隔離細節。</td>
           </tr>
           <tr>
-            <td><strong>全隊可替換原則<br /><small style="color:var(--muted);font-weight:500">（換引擎 vs. 拆車身）</small></strong></td>
-            <td>籠統寫「低價客服層 10 分鐘拔插頭」</td>
-            <td><strong>擴大至全隊並精準釐清</strong>：① <strong>換模型引擎</strong>（如 Minimax → Gemini）改參數約 <strong>10 分鐘秒換</strong>；② <strong>拆整套 OpenClaw 車身</strong>時，因紅隊實查約 65 支腳本依賴設定或共用鑰匙，才須先解耦。</td>
+            <td><strong>全隊可替換原則</strong> <small style="color:var(--muted);font-weight:500">（換引擎 vs. 拆車身）</small></td>
+            <td data-label="原本設計（草案／2.1）">籠統寫「低價客服層 10 分鐘拔插頭」</td>
+            <td data-label="v3.1 三方意見齊備定案"><strong>擴大至全隊並精準釐清</strong>：① <strong>換模型引擎</strong>（如 Minimax → Gemini）改參數約 <strong>10 分鐘秒換</strong>；② <strong>拆整套 OpenClaw 車身</strong>時，因紅隊實查約 65 支腳本依賴設定或共用鑰匙，才須先解耦。</td>
           </tr>
         </tbody>
       </table>
@@ -390,28 +407,28 @@
         <tbody>
           <tr>
             <td><strong>Gmail</strong></td>
-            <td><span class="tag green" style="margin:0">✅ 已接通可讀</span></td>
-            <td>實測呼叫官方 CLI 讀取信箱標籤清單成功；建立草稿與寄信需經 BOSS 明確授權（本次謹守原則未寄測試信）。</td>
+            <td data-label="目前接通狀態"><span class="tag green" style="margin:0">✅ 已接通可讀</span></td>
+            <td data-label="實測紀錄與說明">實測呼叫官方 CLI 讀取信箱標籤清單成功；建立草稿與寄信需經 BOSS 明確授權（本次謹守原則未寄測試信）。</td>
           </tr>
           <tr>
             <td><strong>Google 雲端硬碟</strong></td>
-            <td><span class="tag green" style="margin:0">✅ 已接通可讀</span></td>
-            <td>實測呼叫官方 CLI 讀取空間配額成功；並支援直接匯出雲端內的 Docs／Sheets／Slides 為 Markdown、PDF 或 CSV。</td>
+            <td data-label="目前接通狀態"><span class="tag green" style="margin:0">✅ 已接通可讀</span></td>
+            <td data-label="實測紀錄與說明">實測呼叫官方 CLI 讀取空間配額成功；並支援直接匯出雲端內的 Docs／Sheets／Slides 為 Markdown、PDF 或 CSV。</td>
           </tr>
           <tr>
             <td><strong>Google 日曆</strong></td>
-            <td><span class="tag gold" style="margin:0">⚠️ 待點選安裝</span></td>
-            <td>官方外掛已在市集上架，但本機目前尚未安裝與授權登入，尚無法直接讀寫行程。</td>
+            <td data-label="目前接通狀態"><span class="tag gold" style="margin:0">⚠️ 待點選安裝</span></td>
+            <td data-label="實測紀錄與說明">官方外掛已在市集上架，但本機目前尚未安裝與授權登入，尚無法直接讀寫行程。</td>
           </tr>
           <tr>
             <td><strong>Google 文件 (Docs)</strong></td>
-            <td><span class="tag gold" style="margin:0">⚠️ 待點選安裝</span></td>
-            <td>目前僅可透過雲端硬碟匯出唯讀內容；若要直接線上編輯，須先一鍵安裝官方文件外掛。</td>
+            <td data-label="目前接通狀態"><span class="tag gold" style="margin:0">⚠️ 待點選安裝</span></td>
+            <td data-label="實測紀錄與說明">目前僅可透過雲端硬碟匯出唯讀內容；若要直接線上編輯，須先一鍵安裝官方文件外掛。</td>
           </tr>
           <tr>
             <td><strong>Google 試算表 (Sheets)</strong></td>
-            <td><span class="tag gold" style="margin:0">⚠️ 待點選安裝</span></td>
-            <td>目前僅可透過雲端硬碟匯出唯讀資料；若要直接寫入儲存格，須先一鍵安裝官方試算表外掛。</td>
+            <td data-label="目前接通狀態"><span class="tag gold" style="margin:0">⚠️ 待點選安裝</span></td>
+            <td data-label="實測紀錄與說明">目前僅可透過雲端硬碟匯出唯讀資料；若要直接寫入儲存格，須先一鍵安裝官方試算表外掛。</td>
           </tr>
         </tbody>
       </table>
